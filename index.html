@@ -76,7 +76,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 </div>
 <div id="cam" hidden><video id="vid" autoplay playsinline muted></video><div class="row"><button class="btn" id="snap">Capture</button><button class="ghost" id="camX">Cancel</button></div></div>
 <script>
-const API_URL='https://YOUR-SERVER-URL'; // <-- ghayyar hedhi b'lien mta3 serveurek
+const API_URL='https://echoesoftime.onrender.com';
 const $=s=>document.querySelector(s),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const V=['welcome','intro','pick','loading','result','explore','saved'];
 let cur={blob:null,thumb:'',url:'',data:null,id:null},filt='all',mode='T',stream=null;
@@ -145,18 +145,5 @@ c.append(E('p','mut','These references were suggested by an AI assistant from me
 const TN=[['Tunis','Tunisia',36.80,10.18],['Carthage','Tunisia',36.85,10.32],['Dougga','Tunisia',36.42,9.22],['Sousse','Tunisia',35.83,10.64],['Kairouan','Tunisia',35.68,10.10],['El Djem','Tunisia',35.30,10.71],['Sfax','Tunisia',34.74,10.76],['Djerba (Houmt Souk)','Tunisia',33.88,10.86]];
 const WD=[['Rome','Italy',41.9,12.5],['Athens','Greece',37.97,23.73],['Istanbul','Türkiye',41.01,28.98],['Cairo & Giza','Egypt',30.0,31.2],['Petra','Jordan',30.33,35.44],['Fez','Morocco',34.06,-4.97],['Paris','France',48.86,2.35],['Machu Picchu','Peru',-13.16,-72.55],['Angkor','Cambodia',13.41,103.87],['Kyoto','Japan',35.01,135.77]];
 function drawMap(){const m=$('#map'),L=mode==='T'?TN:WD;m.replaceChildren();m.setAttribute('viewBox',mode==='T'?'0 0 300 330':'0 0 360 180');
-const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-for(let i=1;i<(mode==='T'?4:12);i++){const gx=mode==='T'?i*75:i*30,gy=mode==='T'?i*80:i*30;m.append(mk('line',{x1:gx,y1:0,x2:gx,y2:330,stroke:'var(--line)','stroke-width':.5}),mk('line',{x1:0,y1:gy,x2:360,y2:gy,stroke:'var(--line)','stroke-width':.5}))}
-L.forEach(p=>{const x=mode==='T'?(p[3]-7.8)*75:p[3]+180,y=mode==='T'?(37.5-p[2])*80:90-p[2];const c=mk('circle',{cx:x,cy:y,r:mode==='T'?6:3.5}),t=mk('text',{x:x+(mode==='T'?9:6),y:y+4});t.textContent=p[0];c.onclick=()=>{m.querySelectorAll('circle').forEach(k=>k.classList.remove('sel'));c.classList.add('sel');const b=$('#pl');b.hidden=false;b.replaceChildren(E('h3','',p[0]+', '+p[1]),E('p','mut','Uncover its documented history, with its uncertainties.'));const g=E('button','btn','Uncover its history');g.onclick=()=>{cur={blob:null,thumb:'',url:'',data:null,id:null};analyze(p[0]+', '+p[1])};b.append(g)};m.append(c,t)})}
-$('#mT').onclick=()=>{mode='T';$('#mT').classList.add('on');$('#mW').classList.remove('on');drawMap()};
-$('#mW').onclick=()=>{mode='W';$('#mW').classList.add('on');$('#mT').classList.remove('on');drawMap()};
-$('#mGo').onclick=()=>{const t=$('#mq').value.trim();if(t){cur={blob:null,thumb:'',url:'',data:null,id:null};analyze(t)}};
-/* saved */
-function drawSaved(){const g=$('#sg'),a=load().filter(x=>filt==='all'||x.fav);g.replaceChildren();if(!a.length)g.append(E('p','mut',filt==='all'?'Nothing saved yet. Your discoveries will gather here.':'No favorites yet.'));
-a.forEach(x=>{const c=E('div','card');if(x.thumb){const i=E('img');i.src=x.thumb;i.alt='';c.append(i)}c.append(E('b','',x.data.place||'Unknown place'),E('div','mut',[x.data.city,x.data.country].filter(Boolean).join(', ')));
-const r=E('div','row'),f=E('button','ghost',x.fav?'★':'☆'),d=E('button','ghost','🗑');
-f.onclick=e=>{e.stopPropagation();const l=load();l.find(y=>y.id===x.id).fav=!x.fav;store(l);drawSaved()};d.onclick=e=>{e.stopPropagation();if(confirm?false:false);store(load().filter(y=>y.id!==x.id));drawSaved()};
-r.append(f,d);c.append(r);c.onclick=()=>{cur={blob:null,thumb:x.thumb,url:'',data:x.data,id:x.id};render();go('result')};g.append(c)})}
-$('#fAll').onclick=()=>{filt='all';$('#fAll').classList.add('on');$('#fFav').classList.remove('on');drawSaved()};
-$('#fFav').onclick=()=>{filt='fav';$('#fFav').classList.add('on');$('#fAll').classList.remove('on');drawSaved()};
-</script></body></html>
+const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);
+for(const k in a)e.setAttribute(
