@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Echoes of Time</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ecdc;--bg2:#e8dcc2;--ink:#3b2616;--mut:#7a6247;--gold:#a8812f;--card:#fbf6ea;--line:#d6c5a3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c120a;--bg2:#2a1b0f;--ink:#efe3c8;--mut:#b9a27d;--gold:#d3ab55;--card:#2e2014;--line:#4d3820;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c120a;--bg2:#2a1b0f;--ink:#efe3c8;--mut:#b9a27d;--gold:#d3ab55;--card:#2e2014;--line:#4d3820;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,var(--bg2),var(--bg) 70%) fixed;background-color:var(--bg);color:var(--ink);font:20px/1.55 "Cormorant Garamond",Georgia,serif;min-height:100vh}
+h1,h2,h3{font-weight:600;margin:.2em 0;line-height:1.15}h1{font-size:2.3rem}h2{font-size:1.7rem}
+.wrap{max-width:860px;margin:0 auto;padding:18px}
+.view{animation:in .8s ease both}@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}
+.hero p{max-width:30em;margin:.2em 0;color:var(--mut);font-style:italic}.hero .l1{animation:in 1s .2s both}.hero .l2{animation:in 1s .7s both}.hero .l3{animation:in 1s 1.2s both}.hero button{animation:in 1s 1.7s both}
+.orn{font-size:3rem;color:var(--gold);animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.btn{font:inherit;font-size:1.1rem;letter-spacing:.06em;color:#fff7e3;background:linear-gradient(110deg,#5b3a1e,#8a6228,#5b3a1e);background-size:200%;border:1px solid var(--gold);border-radius:40px;padding:.7em 1.8em;cursor:pointer;box-shadow:0 6px 24px #0003;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:200%}}.btn:hover{transform:translateY(-2px)}
+.ghost{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:.4em 1.1em;cursor:pointer}.ghost:hover,.ghost.on{border-color:var(--gold);color:var(--gold)}
+nav{display:flex;gap:6px;justify-content:center;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}nav .logo{font-weight:600;color:var(--gold);align-self:center;margin-right:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 14px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:.3s}.opt:hover{border-color:var(--gold);transform:translateY(-3px)}.opt span{display:block;font-size:2.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin:12px 0}
+input[type=text]{font:inherit;width:100%;padding:.55em .8em;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row input[type=text]{flex:1;min-width:160px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.badge{font-size:.8rem;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:0 .7em;white-space:nowrap}
+.mut{color:var(--mut)}.err{color:#b3402a}.thumb{width:100%;max-height:300px;object-fit:cover;border:6px solid var(--card);outline:1px solid var(--line);filter:sepia(.15)}
+.tl{display:flex;overflow-x:auto;gap:0;padding:10px 0;border-bottom:2px solid var(--gold)}.tl button{flex:0 0 auto;font:inherit;background:none;border:0;color:var(--mut);padding:6px 16px;cursor:pointer;font-size:1.3rem;position:relative}.tl button.on{color:var(--gold);font-weight:600}.tl button.on:after{content:"";position:absolute;left:50%;bottom:-17px;width:12px;height:12px;background:var(--gold);border-radius:50%;transform:translateX(-50%)}
+.cmp{position:relative;overflow:hidden;border:6px solid var(--card);outline:1px solid var(--line);user-select:none;aspect-ratio:4/3;background:#000}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .past{clip-path:inset(0 50% 0 0)}.sep{filter:sepia(1) contrast(1.1) brightness(.9) blur(1px) grayscale(.3)}
+.cmp .tag{position:absolute;top:8px;font-size:.8rem;background:#000a;color:#fff;padding:2px 8px;border-radius:3px}
+.cmp .line{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);left:50%}
+input[type=range]{width:100%;accent-color:var(--gold)}
+#map{width:100%;background:var(--card);border:1px solid var(--line)}#map text{font:11px "Cormorant Garamond",Georgia,serif;fill:var(--ink)}#map circle{fill:var(--gold);cursor:pointer}#map circle:hover,#map circle.sel{fill:#c0392b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.grid .card{padding:8px;cursor:pointer;margin:0}.grid img{width:100%;height:120px;object-fit:cover;filter:sepia(.2)}
+#cam{position:fixed;inset:0;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:9}#cam video{max-width:96%;max-height:70vh}
+.load{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}.load .orn{animation-duration:3s}
+[hidden]{display:none!important}
+</style></head><body>
+<nav id="nav" hidden><span class="logo">🕰️ Echoes of Time</span>
+<button class="ghost" data-v="pick">Discover</button><button class="ghost" data-v="explore">Explore the World</button><button class="ghost" data-v="saved">My Discoveries</button></nav>
+<div class="wrap">
+<section id="welcome" class="view hero"><div class="orn">✦</div>
+<h1 class="l1">Hey! What a beautiful place to discover! ✨</h1>
+<p class="l2">Have you ever wondered what the streets around you looked like 100 years ago?</p>
+<p class="l3">Every place has a story. Let’s discover yours!</p>
+<button class="btn" id="start">Let’s Travel Through Time</button></section>
+
+<section id="intro" class="view hero" hidden><div class="orn">❦</div>
+<h2>Take a photograph of any place around you.</h2>
+<p>A street, an old building or a monument. Let’s uncover the stories hidden behind it!</p>
+<button class="btn" id="toPick">Begin</button></section>
+
+<section id="pick" class="view" hidden><h2>Choose your starting point</h2>
+<div class="opts"><button class="opt" id="takeBtn"><span>📸</span>Take a Photo</button>
+<button class="opt" id="upBtn"><span>🖼️</span>Upload a Photo</button></div>
+<input id="file" type="file" accept="image/*" hidden><input id="file2" type="file" accept="image/*" capture="environment" hidden>
+<div class="card"><b>Or name the place yourself</b>
+<div class="row" style="margin-top:8px"><input type="text" id="manual" placeholder="e.g. Great Mosque of Sfax, Tunisia"><button class="ghost" id="manBtn">Uncover</button></div></div>
+<p class="err" id="err"></p>
+<p class="mut" style="font-size:.9rem">Photos are sent to our research server only to identify the place and are not stored. Recognition can be wrong — always check the sources.</p></section>
+
+<section id="loading" class="view load" hidden><div class="orn">✦</div><h2 id="ltxt">Opening the archives…</h2></section>
+<section id="result" class="view" hidden></section>
+
+<section id="explore" class="view" hidden><h2>Explore the World</h2>
+<div class="row"><button class="ghost on" id="mT">Tunisia</button><button class="ghost" id="mW">World</button>
+<input type="text" id="mq" placeholder="Search any historic place…"><button class="ghost" id="mGo">Go</button></div>
+<svg id="map" viewBox="0 0 300 330" style="margin-top:10px"></svg>
+<p class="mut" style="font-size:.85rem">Schematic map — positions are approximate. Tap a marker.</p>
+<div id="pl" class="card" hidden></div></section>
+
+<section id="saved" class="view" hidden><h2>My Discoveries</h2>
+<div class="row"><button class="ghost on" id="fAll">All</button><button class="ghost" id="fFav">★ Favorites</button></div>
+<div id="sg" class="grid" style="margin-top:12px"></div></section>
+</div>
+<div id="cam" hidden><video id="vid" autoplay playsinline muted></video><div class="row"><button class="btn" id="snap">Capture</button><button class="ghost" id="camX">Cancel</button></div></div>
+<script>
+const API_URL='https://YOUR-SERVER-URL'; // <-- ghayyar hedhi b'lien mta3 serveurek
+const $=s=>document.querySelector(s),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const V=['welcome','intro','pick','loading','result','explore','saved'];
+let cur={blob:null,thumb:'',url:'',data:null,id:null},filt='all',mode='T',stream=null;
+function go(v){V.forEach(i=>$('#'+i).hidden=i!==v);$('#nav').hidden=v==='welcome'||v==='intro';document.querySelectorAll('nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0);if(v==='explore')drawMap();if(v==='saved')drawSaved()}
+document.querySelectorAll('nav [data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$('#start').onclick=()=>go('intro');$('#toPick').onclick=()=>go('pick');
+/* storage */
+function load(){try{return JSON.parse(localStorage.getItem('eot')||'[]')}catch(e){return[]}}
+function store(a){try{localStorage.setItem('eot',JSON.stringify(a));return true}catch(e){return false}}
+/* photos */
+async function dec(f){try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}try{return await createImageBitmap(f)}catch(e){}const u=URL.createObjectURL(f);return await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('format not supported'));i.src=u})}
+async function prep(f){const bm=await dec(f);const sc=k=>{const r=Math.min(1,k/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*r;c.height=bm.height*r;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c};
+const big=sc(1000);cur={blob:await new Promise(r=>big.toBlob(r,'image/jpeg',.82)),thumb:sc(320).toDataURL('image/jpeg',.6),url:'',data:null,id:null};cur.url=URL.createObjectURL(cur.blob)}
+async function picked(e){const f=e.target.files[0];if(!f)return;try{await prep(f);analyze('')}catch(x){$('#err').textContent='Could not read that image ('+((x&&x.message)||x)+'). Try a JPG or PNG photo.'}e.target.value=''}
+$('#file').onchange=picked;$('#file2').onchange=picked;$('#upBtn').onclick=()=>$('#file').click();
+$('#takeBtn').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('#vid').srcObject=stream;$('#cam').hidden=false}catch(e){$('#file2').click()}};
+function stopCam(){stream&&stream.getTracks().forEach(t=>t.stop());$('#cam').hidden=true}
+$('#camX').onclick=stopCam;
+$('#snap').onclick=async()=>{const v=$('#vid'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));stopCam();await prep(b);analyze('')};
+$('#manBtn').onclick=()=>{const t=$('#manual').value.trim();if(!t){$('#err').textContent='Please type a place name.';return}cur={blob:null,thumb:'',url:'',data:null,id:null};analyze(t)};
+/* AI research */
+const P=(hint,img)=>`You are a careful, honest historian-guide inside a heritage app.
+${img?'Identify the place in the attached photo using only visible evidence (architecture, signage, landmarks). If you cannot identify it, say so.':'The user named the place; no photo is available.'}
+${hint?'User-provided location: "'+hint+'" (treat as authoritative unless clearly contradicted by the photo).':''}
+STRICT RULES: include only facts well established in reliable scholarship. Never invent people, dates, events, quotes or archival photographs. If something is uncertain or disputed, say so and set a lower certainty. If you cannot identify the place, set "place" to "" and explain in "reasoning". Historical atmosphere beyond the evidence must be introduced with "Imagine…" so it is clearly imagination.
+Return ONLY JSON: {"place":"","city":"","country":"","confidence":"high|medium|low","reasoning":"why you think so, <=40 words","summary":"<=70 words","origins":"<=60 words","architecture":"<=60 words","events":[{"year":"","text":"<=30 words"}],"people":["notable documented people or inhabitants, with role; may be empty"],"story":"150-200 word vivid narrative grounded in the facts above","timeline":[{"year":2026,"label":"Today","description":"<=45 words","certainty":"documented|probable|uncertain"}],"sources":[{"title":"","publisher":""}],"cautions":"what remains uncertain"}
+Timeline: 3-5 entries, newest first, aiming for periods such as 2026, 1950, 1900, 1850 or earlier ONLY where reliably knowable. Sources: real, well-known works or references you are confident exist (titles/publishers only, no URLs).`;
+const msgs=['Opening the archives…','Dusting off old maps…','Listening for echoes…','Turning the pages of history…'];let mt;
+async function analyze(hint){go('loading');let i=0;$('#ltxt').textContent=msgs[0];mt=setInterval(()=>$('#ltxt').textContent=msgs[++i%msgs.length],2500);
+try{const img=!!cur.blob;let b64=null;if(img)b64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(cur.blob)});
+const r=await fetch(API_URL+'/api/research',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:P(hint,img),image:b64})});
+if(r.status===429)throw{code:'rate_limited'};if(!r.ok)throw{code:'fail'};cur.data=await r.json();cur.id=null;clearInterval(mt);render();go('result')}
+catch(e){clearInterval(mt);go('pick');$('#err').textContent=e.code==='none'?'Server unreachable. Check your connection.':e.code==='noimg'?'Photo recognition is unavailable here — please type the place name.':e.code==='not_granted'?'Permission was declined. Allow it to research places.':e.code==='rate_limited'?'Too many requests — please wait a moment.':'Something went wrong. Please try again.'}}
+/* result */
+const A=(t,c)=>{const d=E('div','card');d.append(E('h3','',t));[].concat(c).filter(Boolean).forEach(x=>d.append(E('p','',x)));return d};
+function render(){const d=cur.data,R=$('#result');R.replaceChildren();
+const head=E('div');head.append(E('h2','',d.place||'Place not identified'),E('div','mut',[d.city,d.country].filter(Boolean).join(', ')));
+const bd=E('span','badge','Confidence: '+(d.confidence||'low'));head.append(bd);R.append(head);
+if(cur.thumb||cur.url){const im=E('img','thumb');im.src=cur.thumb||cur.url;im.alt='Your photograph';im.style.marginTop='12px';R.append(im)}
+const fix=E('div','card');fix.append(E('p','mut',(d.reasoning||'')+(d.confidence!=='high'?' — Not sure this is right? Correct the location:':'')));
+const r=E('div','row'),inp=E('input');inp.type='text';inp.placeholder='Enter the correct place';const gb=E('button','ghost','Research this place');gb.onclick=()=>{if(inp.value.trim())analyze(inp.value.trim())};r.append(inp,gb);fix.append(r);R.append(fix);
+if(!d.place){return}
+const sv=E('button','ghost',cur.id?'✓ Saved':'🔖 Save discovery');sv.onclick=()=>{const a=load();if(cur.id){store(a.filter(x=>x.id!==cur.id));cur.id=null}else{cur.id=Date.now();if(!store([{id:cur.id,thumb:cur.thumb,data:d,fav:false},...a]))alert('Storage is full or unavailable.')}sv.textContent=cur.id?'✓ Saved':'🔖 Save discovery'};
+R.append(sv);
+const tabs=E('div','tabs'),panels={};const T=[['Story',storyP],['Timeline',timeP],['Then & Now',cmpP],['Sources',srcP]];
+T.forEach(([n,f],i)=>{const b=E('button','ghost'+(i?'':' on'),n),p=f(d);p.hidden=!!i;panels[n]=p;b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');Object.values(panels).forEach(x=>x.hidden=true);p.hidden=false};tabs.append(b)});
+R.append(tabs,...Object.values(panels))}
+function storyP(d){const w=E('div');w.append(A('The story',d.story),A('Overview',d.summary),A('Origins',d.origins),A('Architecture',d.architecture));
+if((d.events||[]).length){const c=E('div','card');c.append(E('h3','','Key events'));d.events.forEach(e=>c.append(E('p','',e.year+' — '+e.text)));w.append(c)}
+if((d.people||[]).length){const c=E('div','card');c.append(E('h3','','People'));d.people.forEach(p=>c.append(E('p','','• '+p)));w.append(c)}
+if(d.cautions)w.append(A('⚠ What remains uncertain',d.cautions));return w}
+function timeP(d){const w=E('div'),tl=E('div','tl'),box=E('div','card'),L=d.timeline||[];
+const show=i=>{[...tl.children].forEach((b,j)=>b.classList.toggle('on',i===j));const t=L[i];box.replaceChildren(E('h3','',t.year+(t.label?' · '+t.label:'')),E('span','badge',t.certainty||'uncertain'),E('p','',t.description))};
+L.forEach((t,i)=>{const b=E('button','',t.year);b.onclick=()=>show(i);tl.append(b)});w.append(tl,box);if(L.length)show(0);else box.append(E('p','mut','No reliably documented periods were found for this place.'));
+w.append(E('p','mut','Periods marked “uncertain” or “probable” are not fully documented.'));return w}
+function links(q){const l=E('div','card');l.append(E('h3','','Find real archival photographs'));[['Wikimedia Commons','https://commons.wikimedia.org/w/index.php?search='],['Europeana','https://www.europeana.eu/en/search?query='],['Library of Congress','https://www.loc.gov/pictures/search/?q='],['Wikipedia','https://en.wikipedia.org/w/index.php?search=']].forEach(([n,u])=>{const a=E('a','',n+' ↗');a.href=u+encodeURIComponent(q);a.target='_blank';a.rel='noopener';a.style.cssText='display:block;color:var(--gold)';l.append(a)});return l}
+function cmpP(d){const w=E('div');if(!cur.url){w.append(E('p','mut','Add a photo of the place (Discover → Upload) to compare, or look for archival images below.'),links(d.place+' '+(d.city||'')));return w}
+const c=E('div','cmp'),now=E('img'),past=E('img','past sep');now.src=past.src=cur.url;now.alt='Present';const t1=E('span','tag','Present'),t2=E('span','tag','Illustration');t1.style.right='8px';t2.style.left='8px';const ln=E('div','line');c.append(now,past,ln,t1,t2);
+const sl=E('input');sl.type='range';sl.min=0;sl.max=100;sl.value=50;sl.oninput=()=>{past.style.clipPath='inset(0 '+(100-sl.value)+'% 0 0)';ln.style.left=sl.value+'%'};
+const note=E('p','mut','The left side is an artistic sepia rendering of YOUR photo — an illustration, not an authentic historical photograph. Have a real archival image? Add it:');
+const f=E('input');f.type='file';f.accept='image/*';f.onchange=()=>{if(f.files[0]){past.src=URL.createObjectURL(f.files[0]);past.classList.remove('sep');t2.textContent='Your archival photo'}};
+w.append(c,sl,note,f,links(d.place+' '+(d.city||'')));return w}
+function srcP(d){const c=E('div','card');c.append(E('h3','','References'));(d.sources||[]).forEach(s=>c.append(E('p','',s.title+(s.publisher?' — '+s.publisher:''))));
+c.append(E('p','mut','These references were suggested by an AI assistant from memory. Please verify them independently before relying on any detail.'));const w=E('div');w.append(c,links(d.place));return w}
+/* map */
+const TN=[['Tunis','Tunisia',36.80,10.18],['Carthage','Tunisia',36.85,10.32],['Dougga','Tunisia',36.42,9.22],['Sousse','Tunisia',35.83,10.64],['Kairouan','Tunisia',35.68,10.10],['El Djem','Tunisia',35.30,10.71],['Sfax','Tunisia',34.74,10.76],['Djerba (Houmt Souk)','Tunisia',33.88,10.86]];
+const WD=[['Rome','Italy',41.9,12.5],['Athens','Greece',37.97,23.73],['Istanbul','Türkiye',41.01,28.98],['Cairo & Giza','Egypt',30.0,31.2],['Petra','Jordan',30.33,35.44],['Fez','Morocco',34.06,-4.97],['Paris','France',48.86,2.35],['Machu Picchu','Peru',-13.16,-72.55],['Angkor','Cambodia',13.41,103.87],['Kyoto','Japan',35.01,135.77]];
+function drawMap(){const m=$('#map'),L=mode==='T'?TN:WD;m.replaceChildren();m.setAttribute('viewBox',mode==='T'?'0 0 300 330':'0 0 360 180');
+const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+for(let i=1;i<(mode==='T'?4:12);i++){const gx=mode==='T'?i*75:i*30,gy=mode==='T'?i*80:i*30;m.append(mk('line',{x1:gx,y1:0,x2:gx,y2:330,stroke:'var(--line)','stroke-width':.5}),mk('line',{x1:0,y1:gy,x2:360,y2:gy,stroke:'var(--line)','stroke-width':.5}))}
+L.forEach(p=>{const x=mode==='T'?(p[3]-7.8)*75:p[3]+180,y=mode==='T'?(37.5-p[2])*80:90-p[2];const c=mk('circle',{cx:x,cy:y,r:mode==='T'?6:3.5}),t=mk('text',{x:x+(mode==='T'?9:6),y:y+4});t.textContent=p[0];c.onclick=()=>{m.querySelectorAll('circle').forEach(k=>k.classList.remove('sel'));c.classList.add('sel');const b=$('#pl');b.hidden=false;b.replaceChildren(E('h3','',p[0]+', '+p[1]),E('p','mut','Uncover its documented history, with its uncertainties.'));const g=E('button','btn','Uncover its history');g.onclick=()=>{cur={blob:null,thumb:'',url:'',data:null,id:null};analyze(p[0]+', '+p[1])};b.append(g)};m.append(c,t)})}
+$('#mT').onclick=()=>{mode='T';$('#mT').classList.add('on');$('#mW').classList.remove('on');drawMap()};
+$('#mW').onclick=()=>{mode='W';$('#mW').classList.add('on');$('#mT').classList.remove('on');drawMap()};
+$('#mGo').onclick=()=>{const t=$('#mq').value.trim();if(t){cur={blob:null,thumb:'',url:'',data:null,id:null};analyze(t)}};
+/* saved */
+function drawSaved(){const g=$('#sg'),a=load().filter(x=>filt==='all'||x.fav);g.replaceChildren();if(!a.length)g.append(E('p','mut',filt==='all'?'Nothing saved yet. Your discoveries will gather here.':'No favorites yet.'));
+a.forEach(x=>{const c=E('div','card');if(x.thumb){const i=E('img');i.src=x.thumb;i.alt='';c.append(i)}c.append(E('b','',x.data.place||'Unknown place'),E('div','mut',[x.data.city,x.data.country].filter(Boolean).join(', ')));
+const r=E('div','row'),f=E('button','ghost',x.fav?'★':'☆'),d=E('button','ghost','🗑');
+f.onclick=e=>{e.stopPropagation();const l=load();l.find(y=>y.id===x.id).fav=!x.fav;store(l);drawSaved()};d.onclick=e=>{e.stopPropagation();if(confirm?false:false);store(load().filter(y=>y.id!==x.id));drawSaved()};
+r.append(f,d);c.append(r);c.onclick=()=>{cur={blob:null,thumb:x.thumb,url:'',data:x.data,id:x.id};render();go('result')};g.append(c)})}
+$('#fAll').onclick=()=>{filt='all';$('#fAll').classList.add('on');$('#fFav').classList.remove('on');drawSaved()};
+$('#fFav').onclick=()=>{filt='fav';$('#fFav').classList.add('on');$('#fAll').classList.remove('on');drawSaved()};
+</script></body></html>
